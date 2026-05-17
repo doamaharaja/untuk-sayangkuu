@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Sayangkuu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', cursive;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    background: radial-gradient(circle at top, #ff4d6d, #1a0010 70%);
+}
+
+/* BACKGROUND GLOW */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+    animation: glow 6s infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes glow {
+    from { transform: translate(-25%, -25%); }
+    to { transform: translate(0%, 0%); }
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2;
+}
+
+#btn {
+    padding: 15px 25px;
+    font-size: 18px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* CONTENT */
+#content {
+    display: none;
+    padding: 40px;
+    font-size: 22px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+/* HATI */
+.heart {
+    position: fixed;
+    top: -10px;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* TOMBOL DIMAAFKAN */
+#forgiveBtn {
+    display: none;
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 18px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff4d6d;
+}
+
+#balasan {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ffd1dc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="lagu" loop preload="auto">
+    <source src="https://docs.google.com/uc?export=download&id=1H-8GyyKgoSF3KAWqk6Y8wBSbwqGtGchX" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>💌 Ada sesuatu buat kamu...</h1>
+    <button id="btn" onclick="mulai()">Buka sayangg 💖</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+    <h2>Untuk: Sayangkuu Cintakuu 💕</h2>
+    <p id="text"></p>
+
+    <button id="forgiveBtn" onclick="dimaafkan()">Dimaafkan 💖</button>
+    <p id="balasan"></p>
+
+    <br><br>
+    <b>- cowo ta yang ganteng dan lucu 😎💖</b>
+</div>
+
+<script>
+function mulai() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    let audio = document.getElementById("lagu");
+    audio.play().catch(() => {
+        alert("Klik lagi ya sayangg kalau lagunya belum bunyi 💖");
+    });
+
+    mulaiHati();
+    ketikText();
+}
+
+/* HATI */
+function mulaiHati() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 250);
+}
+
+/* TYPEWRITER */
+const pesan = `Sayangkuuu minta maafka nah, janjima nda begituuu sayangg. 
+Akan kuusahakan ki terus supaya bisaki sama sama bahagiaa. 
+Janganmki lagi marah nah sayangg, nnti hilang canti ta kalau marah teruski bemanamii? nda maujaa sayaa. 
+jadi bahagia bahagiaa mki lagii sama sama nahh sayanggg. 
+Love uu sayanggggggggg 💖`;
+
+let i = 0;
+function ketikText() {
+    if (i < pesan.length) {
+        document.getElementById("text").innerHTML += pesan.charAt(i);
+        i++;
+        setTimeout(ketikText, 35);
+    } else {
+        document.getElementById("forgiveBtn").style.display = "inline-block";
+    }
+}
+
+/* RESPON */
+function dimaafkan() {
+    document.getElementById("balasan").innerHTML = "Makasii sayangg 😭💖 janji tidak ulang lagi 🥺❤️";
+}
+</script>
+
+</body>
+</html>
